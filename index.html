@@ -50,7 +50,7 @@ p,h1,h2{margin:0}
 .door-l .frame{left:14px;right:6px;border-right:0}
 .door-r .frame{left:6px;right:14px;border-left:0}
 .door .frame2{display:none}
-.door .corner{--cw:195px}
+.door .corner{--cw:255px}
 .open .door{transition:transform 1.5s 2s cubic-bezier(.55,0,.25,1)}
 .open .door-l{transform:rotateY(-105deg)}
 .open .door-r{transform:rotateY(105deg)}
@@ -90,7 +90,7 @@ p,h1,h2{margin:0}
 .reveal{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:40px;
   opacity:0;transform:translateY(10px);visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s .3s}
 .open .reveal{opacity:1;transform:none;visibility:visible;transition:opacity 1.1s 3s,transform 1.1s 3s,visibility 0s}
-.reveal .corner{--cw:170px}
+.reveal .corner{--cw:225px}
 .reveal-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px}
 .names{font-family:var(--serif);font-weight:500;color:var(--heading);line-height:.95}
 .names .n{display:block;font-size:60px}
@@ -104,7 +104,7 @@ p,h1,h2{margin:0}
 
 /* ============ INVITATION PAGE ============ */
 .hero{position:relative;min-height:640px;min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 40px}
-.hero .corner{--cw:170px}
+.hero .corner{--cw:215px}
 .hero-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:900px}
 .hero .names{margin-top:8px}
 .hero .lede{margin-top:12px;font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.4;color:#6B4A4C}
@@ -151,13 +151,18 @@ textarea.field{resize:vertical}
 .submit[disabled]{opacity:.6;cursor:wait}
 .thanks{text-align:center;align-items:center;padding:24px 0}
 .thanks p{font-size:15px;line-height:1.5;color:var(--ink-soft)}
+.rsvp-note{margin-top:28px;padding-top:22px;border-top:1px solid var(--field-line);text-align:center;font-family:var(--serif);font-size:18px;line-height:1.5;color:var(--ink-soft)}
+.music-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid var(--rose-light);background:rgba(255,252,251,.92);color:var(--rose);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 2px 8px rgba(90,40,45,.15)}
+.music-btn:hover{background:var(--rose-select)}
+.music-btn .off{display:none}
+.music-btn.muted .on{display:none}.music-btn.muted .off{display:block}
 [hidden]{display:none !important}
 
 footer{position:relative;padding:64px 24px 120px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;overflow:hidden}
 footer .couple{font-family:var(--serif);font-size:32px;font-weight:500;color:var(--heading)}
 footer .couple i{color:var(--rose-light)}
 footer .date{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--ink-muted)}
-footer .corner{--cw:130px}
+footer .corner{--cw:160px}
 
 /* ============ DESKTOP ============ */
 @media (min-width:768px){
@@ -168,7 +173,7 @@ footer .corner{--cw:130px}
   .door-l .frame{left:24px;right:10px}.door-r .frame{left:10px;right:24px}
   .door .frame2{display:block;position:absolute;top:32px;bottom:32px;border:1px solid rgba(169,128,72,.25)}
   .door-l .frame2{left:32px;right:18px;border-right:0}.door-r .frame2{left:18px;right:32px;border-left:0}
-  .door .corner{--cw:374px}
+  .door .corner{--cw:500px}
   .open .door{transition:transform 1.7s 2s cubic-bezier(.55,0,.25,1)}
   .open .door-l{transform:rotateY(-100deg)}.open .door-r{transform:rotateY(100deg)}
   .organza-band{height:52px;margin-top:-26px;left:-24px;right:-24px}
@@ -178,7 +183,7 @@ footer .corner{--cw:130px}
   .bow-btn{filter:drop-shadow(0 4px 6px rgba(110,60,60,.22))}
   .reveal{transform:translateY(12px)}
   .open .reveal{transition:opacity 1.1s 3.1s,transform 1.1s 3.1s,visibility 0s}
-  .reveal .corner{--cw:330px}
+  .reveal .corner{--cw:440px}
   .reveal-inner,.hero-inner{gap:14px}
   .eyebrow{font-size:13px;letter-spacing:.36em}
   .names .n,.names .amp{display:inline}
@@ -193,7 +198,7 @@ footer .corner{--cw:130px}
   .text-btn{font-size:14px}
 
   .hero{min-height:760px;padding:96px 24px}
-  .hero .corner{--cw:286px}
+  .hero .corner{--cw:380px}
   .hero .lede{margin-top:8px;font-size:26px}
   .hero .lede br{display:none}
   .intro{padding:8px 24px 16px;gap:22px}
@@ -220,7 +225,7 @@ footer .corner{--cw:130px}
   footer{padding:96px 24px 160px;gap:8px}
   footer .couple{font-size:44px}
   footer .date{font-size:13px;letter-spacing:.26em}
-  footer .corner{--cw:220px}
+  footer .corner{--cw:290px}
 }
 
 @media (prefers-reduced-motion:reduce){
@@ -276,6 +281,13 @@ footer .corner{--cw:130px}
 </symbol>
 </defs>
 </svg>
+
+<!-- background music: put your song next to index.html and name it music.mp3 -->
+<audio id="music" src="music.mp3" loop preload="auto"></audio>
+<button type="button" class="music-btn" id="music-btn" aria-label="Mute music" hidden>
+  <svg class="on" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+  <svg class="off" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>
+</button>
 
 <!-- ================= OPENING ================= -->
 <!-- Door color: change #D9A7A7 in the .door-l,.door-r rule above -->
@@ -455,6 +467,7 @@ footer .corner{--cw:130px}
         <p id="thanks-text"></p>
         <button type="button" class="text-btn" id="rsvp-edit">Change my reply</button>
       </div>
+      <p class="rsvp-note">As we are celebrating with a small and intimate gathering, we kindly ask that only the guest(s) named on your invitation attend. Please note that our wedding will be an adults-only celebration.<br>Thank you for celebrating with us.</p>
     </div>
   </section>
 </main>
@@ -680,6 +693,25 @@ function makeRibbonScene(THREE, canvas, ppu) {
   var rib = null, opened = false, builtW = 0, builtH = 0;
   document.documentElement.classList.add('locked');
 
+  // music starts when the ribbon is tapped (a tap is allowed to start sound), fading in gently
+  var music = document.getElementById('music'), musicBtn = document.getElementById('music-btn'), fadeT = 0;
+  function startMusic() {
+    music.volume = 0;
+    var pr = music.play();
+    if (!pr || !pr.then) return;
+    pr.then(function () {
+      musicBtn.hidden = false;
+      var v = 0; clearInterval(fadeT);
+      fadeT = setInterval(function () { v = Math.min(0.6, v + 0.02); music.volume = v; if (v >= 0.6) clearInterval(fadeT); }, 100);
+    }).catch(function () { /* no music file or blocked: stay silent */ });
+  }
+  musicBtn.addEventListener('click', function () {
+    var muted = !music.paused;
+    if (muted) { music.pause(); } else { music.volume = 0.6; music.play(); }
+    musicBtn.classList.toggle('muted', muted);
+    musicBtn.setAttribute('aria-label', muted ? 'Play music' : 'Mute music');
+  });
+
   function ppu() { return window.innerWidth >= 768 ? 144 : 100; }
   function build() {
     if (!window.THREE || !canvas.clientWidth) return;
@@ -711,6 +743,7 @@ function makeRibbonScene(THREE, canvas, ppu) {
     opened = true;
     if (rib) rib.open();
     stage.classList.add('open');
+    startMusic();
     setTimeout(function () { var c = stage.querySelector('.reveal .cta'); if (c) c.focus({ preventScroll: true }); }, 4500);
   });
 
