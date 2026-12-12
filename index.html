@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>[Name] &amp; [Name] · Wedding Invitation</title>
+<title>Qury &amp; Mon · Wedding Invitation</title>
 <meta name="description" content="You're invited to our wedding. Untie the ribbon to open your invitation.">
 <meta name="theme-color" content="#FAF1EE">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,10 +40,7 @@ p,h1,h2{margin:0}
 /* ============ OPENING: two gate doors tied with an organza ribbon ============ */
 #opening{position:fixed;inset:0;z-index:50;overflow:hidden;background:var(--bg);transition:opacity .7s,visibility 0s .7s}
 #opening.gone{opacity:0;visibility:hidden}
-.t-blush .door-l{background:linear-gradient(90deg,#EFD6D1 0%,#F5E2DE 70%,#EBCBC6 100%)}
-.t-blush .door-r{background:linear-gradient(270deg,#EFD6D1 0%,#F5E2DE 70%,#EBCBC6 100%)}
-.t-rose .door-l{background:linear-gradient(90deg,#D3A4A4 0%,#DDB5B3 70%,#C99597 100%)}
-.t-rose .door-r{background:linear-gradient(270deg,#D3A4A4 0%,#DDB5B3 70%,#C99597 100%)}
+.door-l,.door-r{background:#D9A7A7}
 
 .doors{position:absolute;inset:0;perspective:1500px;pointer-events:none}
 .door{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;backface-visibility:hidden;transition:transform .9s cubic-bezier(.5,0,.3,1)}
@@ -86,7 +83,7 @@ p,h1,h2{margin:0}
 .open .tail-l,.open .tail-r{transform:translateY(70px);opacity:0}
 .open .knot{transform:scale(.4);opacity:0}
 
-.hint{position:absolute;left:0;right:0;bottom:calc(44px + env(safe-area-inset-bottom));text-align:center;font-family:var(--serif);font-style:italic;font-size:19px;color:#6B4A4C;transition:opacity .3s}
+.hint{position:absolute;left:0;right:0;bottom:calc(44px + env(safe-area-inset-bottom));text-align:center;font-family:var(--serif);font-style:italic;font-size:19px;color:#4E3234;transition:opacity .3s}
 .open .hint{opacity:0}
 
 /* save-the-date card behind the doors */
@@ -125,6 +122,8 @@ p,h1,h2{margin:0}
 .card .big{font-family:var(--serif);font-size:26px;font-weight:500;color:var(--ink)}
 .card .venue{font-size:15px;color:var(--ink)}
 .card .addr{font-size:14px;color:var(--ink-muted)}
+.swatches{display:flex;justify-content:center;gap:10px;margin:8px 0 6px}
+.swatches span{width:34px;height:34px;border-radius:50%;border:1px solid rgba(78,50,52,.18)}
 .map-link{align-self:center;margin-top:10px;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--rose-light);border-radius:999px;text-decoration:none;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
 .map-link:hover{background:var(--rose-select)}
 
@@ -279,8 +278,8 @@ footer .corner{--cw:130px}
 </svg>
 
 <!-- ================= OPENING ================= -->
-<!-- Door color: "t-blush" (default) or "t-rose" for old-rose doors -->
-<div id="opening" class="t-blush" role="dialog" aria-modal="true" aria-label="Your invitation">
+<!-- Door color: change #D9A7A7 in the .door-l,.door-r rule above -->
+<div id="opening" role="dialog" aria-modal="true" aria-label="Your invitation">
 
   <!-- save-the-date card, revealed when the doors open -->
   <div class="reveal">
@@ -290,9 +289,9 @@ footer .corner{--cw:130px}
     <svg class="corner br" viewBox="0 0 220 240" aria-hidden="true"><use href="#corner" width="220" height="240"/></svg>
     <div class="reveal-inner">
       <p class="eyebrow">Save the date</p>
-      <p class="names"><span class="n">[Name]</span> <span class="amp">&amp;</span> <span class="n">[Name]</span></p>
+      <p class="names"><span class="n">Qury</span> <span class="amp">&amp;</span> <span class="n">Mon</span></p>
       <p class="sub">We're getting married</p>
-      <div class="date-line"><span class="rule"></span><p>[Month DD, YYYY] · [City]</p><span class="rule"></span></div>
+      <div class="date-line"><span class="rule"></span><p>March 8, 2027</p><span class="rule"></span></div>
       <a href="#rsvp" class="cta" data-enter="rsvp">Confirm attendance</a>
       <button type="button" class="text-btn" data-enter="top">See the details</button>
     </div>
@@ -378,9 +377,9 @@ footer .corner{--cw:130px}
     <svg class="corner br" viewBox="0 0 220 240" aria-hidden="true"><use href="#corner" width="220" height="240"/></svg>
     <div class="hero-inner">
       <p class="eyebrow">Together with their families</p>
-      <h1 class="names"><span class="n">[Name]</span> <span class="amp">&amp;</span> <span class="n">[Name]</span></h1>
+      <h1 class="names"><span class="n">Qury</span> <span class="amp">&amp;</span> <span class="n">Mon</span></h1>
       <p class="lede">request the pleasure of your company<br> at the celebration of their marriage</p>
-      <div class="date-line"><span class="rule"></span><p>[Month DD, YYYY] · [City]</p><span class="rule"></span></div>
+      <div class="date-line"><span class="rule"></span><p>March 8, 2027</p><span class="rule"></span></div>
       <a href="#rsvp" class="cta">Confirm attendance</a>
     </div>
   </header>
@@ -394,29 +393,20 @@ footer .corner{--cw:130px}
     <h2 class="section-title" id="details-title">The Celebration</h2>
     <div class="cards">
       <article class="card">
-        <p class="label">Ceremony</p>
-        <p class="big">[Time]</p>
-        <p class="venue">[Church or venue name]</p>
-        <p class="addr">[Street address, City]</p>
-        <!-- replace # with the Google Maps link for the ceremony venue -->
-        <a href="#" class="map-link" target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-          View map</a>
-      </article>
-      <article class="card">
-        <p class="label">Reception</p>
-        <p class="big">[Time]</p>
-        <p class="venue">[Reception venue name]</p>
-        <p class="addr">[Street address, City]</p>
-        <!-- replace # with the Google Maps link for the reception venue -->
-        <a href="#" class="map-link" target="_blank" rel="noopener">
+        <p class="label">Ceremony and Reception</p>
+        <p class="big">3:00 PM</p>
+        <p class="venue">Bistro Alejandro</p>
+        <a href="https://maps.app.goo.gl/P2FeNBfcAYZ19JZs9" class="map-link" target="_blank" rel="noopener">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
           View map</a>
       </article>
       <article class="card">
         <p class="label">Dress code</p>
-        <p class="big">[Dress code]</p>
-        <p class="addr">[A short note about attire or colors]</p>
+        <p class="big">Rose tones</p>
+        <div class="swatches" aria-label="Dress code colors">
+          <span style="background:#F0C9C9"></span><span style="background:#D9A7A7"></span><span style="background:#A66B6B"></span><span style="background:#60212B"></span>
+        </div>
+        <p class="addr">Please wear shades from this palette.</p>
       </article>
     </div>
   </section>
@@ -427,7 +417,7 @@ footer .corner{--cw:130px}
         <div class="head">
           <svg class="sprig" viewBox="0 0 160 40" aria-hidden="true"><use href="#sprig" width="160" height="40"/></svg>
           <h2 id="rsvp-title">Will you join us?</h2>
-          <p>Kindly reply by [RSVP date]</p>
+          <p>Kindly reply by February 1, 2027</p>
         </div>
 
         <div class="group">
@@ -470,8 +460,8 @@ footer .corner{--cw:130px}
 </main>
 
 <footer>
-  <p class="couple">[N] <i>&amp;</i> [N]</p>
-  <p class="date">[Month DD, YYYY]</p>
+  <p class="couple">Qury <i>&amp;</i> Mon</p>
+  <p class="date">March 8, 2027</p>
   <svg class="corner bl" viewBox="0 0 220 240" aria-hidden="true"><use href="#corner" width="220" height="240"/></svg>
   <svg class="corner br" viewBox="0 0 220 240" aria-hidden="true"><use href="#corner" width="220" height="240"/></svg>
 </footer>
